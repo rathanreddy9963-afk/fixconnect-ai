@@ -23,6 +23,9 @@ const REPO = path.join(ROOT, '..', '..', '..');
 const SRC = path.join(REPO, 'apps', 'frontend', 'src');
 const PUBLIC = path.join(SRC, 'app');
 const ASSETS = { // the only files the browser may load
+  'lib/portal.js': path.join(SRC, 'lib', 'portal.js'),
+  'features/customer/customer.js': path.join(SRC, 'features', 'customer', 'customer.js'),
+  'features/technician/technician.js': path.join(SRC, 'features', 'technician', 'technician.js'),
   'lib/base.css': path.join(SRC, 'lib', 'base.css'),
   'components/nav.css': path.join(SRC, 'components', 'nav.css'),
   'components/buttons.css': path.join(SRC, 'components', 'buttons.css'),
