@@ -1,0 +1,5 @@
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{padding:13px 30px;border-radius:99px;background:var(--ink);color:#fff;font-size:14px;font-weight:400;transition:transform .6s var(--e),box-shadow .6s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(20,33,61,.2)}
+.btn.o{background:none;color:var(--ink);border:1px solid var(--ink)}
+.btn.or{background:var(--or)}

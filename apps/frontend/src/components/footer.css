@@ -1,0 +1,7 @@
+footer{margin-top:130px;border-top:1px solid var(--line);padding:70px 0 30px}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:36px;font-size:14px}
+.fgrid h4{font-weight:400;margin-bottom:14px}.fgrid li{list-style:none;margin-bottom:8px;color:var(--mute)}
+.fgrid ul{padding:0}.fgrid a:hover{color:var(--or)}
+.fgrid p{color:var(--mute);max-width:280px;margin-top:14px}
+.fb{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:50px;font-size:13px;color:var(--mute)}
+.fb a{margin-left:20px}

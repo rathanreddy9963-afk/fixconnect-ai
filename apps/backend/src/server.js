@@ -22,7 +22,20 @@ const ROOT = __dirname;
 const REPO = path.join(ROOT, '..', '..', '..');
 const SRC = path.join(REPO, 'apps', 'frontend', 'src');
 const PUBLIC = path.join(SRC, 'app');
-const ASSETS = { // the only scripts the browser may load
+const ASSETS = { // the only files the browser may load
+  'lib/base.css': path.join(SRC, 'lib', 'base.css'),
+  'components/nav.css': path.join(SRC, 'components', 'nav.css'),
+  'components/buttons.css': path.join(SRC, 'components', 'buttons.css'),
+  'components/accordion.css': path.join(SRC, 'components', 'accordion.css'),
+  'components/footer.css': path.join(SRC, 'components', 'footer.css'),
+  'features/landing/landing.css': path.join(SRC, 'features', 'landing', 'landing.css'),
+  'lib/responsive.css': path.join(SRC, 'lib', 'responsive.css'),
+  'features/auth/auth.css': path.join(SRC, 'features', 'auth', 'auth.css'),
+  'components/accordion.js': path.join(SRC, 'components', 'accordion.js'),
+  'lib/motion.js': path.join(SRC, 'lib', 'motion.js'),
+  'features/landing/flow-lines.js': path.join(SRC, 'features', 'landing', 'flow-lines.js'),
+  'features/auth/auth.js': path.join(SRC, 'features', 'auth', 'auth.js'),
+  'media/hero.mp4': path.join(SRC, '..', 'public', 'media', 'hero.mp4'),
   'home-auth.js': path.join(SRC, 'features', 'auth', 'home-auth.js'),
   'portal-bridge.js': path.join(SRC, 'features', 'portal', 'portal-bridge.js'),
 };
@@ -415,11 +428,16 @@ function createApp(opts = {}) {
     sendBuffer(req, res, 200, 'text/html; charset=utf-8', Buffer.from(html), { 'Cache-Control': 'no-store' });
   }
 
-  const MIME = { '.js': 'application/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.json': 'application/json; charset=utf-8' };
+  const MIME = { '.js': 'application/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.mp4': 'video/mp4', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.json': 'application/json; charset=utf-8' };
   function serveAsset(req, res, pathname) {
   const rel = decodeURIComponent(pathname.slice('/assets/'.length));
   const abs = Object.hasOwn(ASSETS, rel) ? ASSETS[rel] : null;
   if (!abs) return notFound(req, res);
+    const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || '');
+    if (range && path.extname(abs) === '.mp4') {
+      const data = fs.readFileSync(abs), from = Number(range[1]), to = Math.min(range[2] ? Number(range[2]) : data.length - 1, data.length - 1);
+      if (from <= to) return sendBuffer(req, res, 206, 'video/mp4', data.subarray(from, to + 1), { 'Content-Range': `bytes ${from}-${to}/${data.length}`, 'Accept-Ranges': 'bytes' });
+    }
     sendBuffer(req, res, 200, MIME[path.extname(abs)] || 'application/octet-stream', fs.readFileSync(abs), { 'Cache-Control': 'no-cache' });
   }
   const notFound = (req, res) => sendBuffer(req, res, 404, 'text/html; charset=utf-8', Buffer.from(htmlPage('Page not found',
