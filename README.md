@@ -85,3 +85,4 @@ can only log out from a desktop-width view; a one-line CSS fix is possible if yo
 booking → request → accept → status → chat → completion across two separate browser sessions, logout, persistence, mobile/tablet
 overflow, no console errors or CSP violations). Not tested: Safari/Firefox, real phones, HTTPS deployment, load. In the sandbox there is
 no internet, so Google Fonts and Unsplash images could not load; that was not exercised.
+# fixconnect-ai
