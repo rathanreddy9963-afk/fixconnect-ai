@@ -86,3 +86,4 @@ booking → request → accept → status → chat → completion across two sep
 overflow, no console errors or CSP violations). Not tested: Safari/Firefox, real phones, HTTPS deployment, load. In the sandbox there is
 no internet, so Google Fonts and Unsplash images could not load; that was not exercised.
 # fixconnect-ai
+# fixconnect-ai
