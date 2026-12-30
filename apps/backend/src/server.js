@@ -19,8 +19,13 @@ const { DatabaseSync } = require('node:sqlite');
 
 const scrypt = promisify(crypto.scrypt);
 const ROOT = __dirname;
-const PUBLIC = path.join(ROOT, '..', 'frontend');
-const ASSETS = ['home-auth.js', 'portal-bridge.js'];
+const REPO = path.join(ROOT, '..', '..', '..');
+const SRC = path.join(REPO, 'apps', 'frontend', 'src');
+const PUBLIC = path.join(SRC, 'app');
+const ASSETS = { // the only scripts the browser may load
+  'home-auth.js': path.join(SRC, 'features', 'auth', 'home-auth.js'),
+  'portal-bridge.js': path.join(SRC, 'features', 'portal', 'portal-bridge.js'),
+};
 const ID_BASE = 4000; // booking n -> "SV-4000+n" (customer) / "FC-4000+n" (technician); avoids the portals' demo ids
 
 class HttpError extends Error {
@@ -79,7 +84,7 @@ const DUMMY_HASH = 'scrypt$AAAAAAAAAAAAAAAAAAAAAA==$' + Buffer.alloc(64).toStrin
 function createApp(opts = {}) {
   const cfg = {
     port: Number(opts.port ?? process.env.PORT ?? 3000),
-    dbPath: opts.dbPath ?? process.env.DB_PATH ?? path.join(ROOT, '..', 'data', 'fixconnect.db'),
+    dbPath: opts.dbPath ?? process.env.DB_PATH ?? path.join(REPO, 'data', 'fixconnect.db'),
     secureCookie: opts.secureCookie ?? (process.env.COOKIE_SECURE ? process.env.COOKIE_SECURE === 'true' : process.env.NODE_ENV === 'production'),
     rememberDays: Number(process.env.SESSION_DAYS || 30),
   };
@@ -87,7 +92,7 @@ function createApp(opts = {}) {
   if (cfg.dbPath !== ':memory:') fs.mkdirSync(path.dirname(cfg.dbPath), { recursive: true });
   const db = new DatabaseSync(cfg.dbPath);
   db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
-  db.exec(fs.readFileSync(path.join(ROOT, '..', 'database', 'schema.sql'), 'utf8'));
+  db.exec(fs.readFileSync(path.join(REPO, 'database', 'schema.sql'), 'utf8'));
   db.prepare('DELETE FROM sessions WHERE expires_at < ?').run(now());
 
   const q = {
@@ -413,8 +418,8 @@ function createApp(opts = {}) {
   const MIME = { '.js': 'application/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.json': 'application/json; charset=utf-8' };
   function serveAsset(req, res, pathname) {
   const rel = decodeURIComponent(pathname.slice('/assets/'.length));
-  const abs = path.join(ROOT, rel);
-  if (!ASSETS.includes(rel) || !fs.existsSync(abs)) return notFound(req, res);
+  const abs = Object.hasOwn(ASSETS, rel) ? ASSETS[rel] : null;
+  if (!abs) return notFound(req, res);
     sendBuffer(req, res, 200, MIME[path.extname(abs)] || 'application/octet-stream', fs.readFileSync(abs), { 'Cache-Control': 'no-cache' });
   }
   const notFound = (req, res) => sendBuffer(req, res, 404, 'text/html; charset=utf-8', Buffer.from(htmlPage('Page not found',
