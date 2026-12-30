@@ -414,7 +414,7 @@ function createApp(opts = {}) {
   function serveAsset(req, res, pathname) {
   const rel = decodeURIComponent(pathname.slice('/assets/'.length));
   const abs = path.join(ROOT, rel);
-  if (!abs.startsWith(PUBLIC + path.sep) || !fs.existsSync(abs) || !fs.statSync(abs).isFile()) return notFound(req, res);
+  if (!ASSETS.includes(rel) || !fs.existsSync(abs)) return notFound(req, res);
     sendBuffer(req, res, 200, MIME[path.extname(abs)] || 'application/octet-stream', fs.readFileSync(abs), { 'Cache-Control': 'no-cache' });
   }
   const notFound = (req, res) => sendBuffer(req, res, 404, 'text/html; charset=utf-8', Buffer.from(htmlPage('Page not found',
