@@ -424,7 +424,7 @@ function createApp(opts = {}) {
     const P = PORTALS[role];
     let html = readCached(P.file).toString('utf8');
     const pre = `<script>window.__FC_ROLE=${jsonForScript(role)};window.__FC_USER=${jsonForScript(P.profile(user))};try{sessionStorage.setItem('fc_role',${jsonForScript(role)})}catch(e){}</script>`;
-    html = html.replace('<body>', () => '<body>' + pre).replace('</body>', () => '<script src="/assets/portal-bridge.js"></script></body>');
+    html = html.replace(/<body[^>]*>/, (tag) => tag + pre).replace('</body>', () => '<script src="/assets/portal-bridge.js"></script></body>');
     sendBuffer(req, res, 200, 'text/html; charset=utf-8', Buffer.from(html), { 'Cache-Control': 'no-store' });
   }
 

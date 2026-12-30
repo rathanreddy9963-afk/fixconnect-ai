@@ -1,5 +1,22 @@
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.btn{padding:13px 30px;border-radius:99px;background:var(--ink);color:#fff;font-size:14px;font-weight:400;transition:transform .6s var(--e),box-shadow .6s}
-.btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(20,33,61,.2)}
-.btn.o{background:none;color:var(--ink);border:1px solid var(--ink)}
-.btn.or{background:var(--or)}
+.btns:where(#home,#home *){display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn:where(#home,#home *){padding:13px 30px;border-radius:99px;background:var(--ink);color:#fff;font-size:14px;font-weight:400;transition:transform .6s var(--e),box-shadow .6s}
+.btn:hover:where(#home,#home *){transform:translateY(-3px);box-shadow:0 14px 30px rgba(20,33,61,.2)}
+.btn.o:where(#home,#home *){background:none;color:var(--ink);border:1px solid var(--ink)}
+.btn.or:where(#home,#home *){background:var(--or)}
+/* customer + technician */
+.btn:where(#customer,#technician,#customer *,#technician *){padding:13px 30px;border-radius:99px;background:var(--ink);color:#fff;font-size:14px;font-weight:400;transition:transform .6s var(--e),box-shadow .6s}
+.btn:hover:where(#customer,#technician,#customer *,#technician *){transform:translateY(-3px);box-shadow:0 14px 30px rgba(20,33,61,.2)}
+.btn.o:where(#customer,#technician,#customer *,#technician *){background:none;color:var(--ink);border:1px solid var(--ink)}
+.btn.or:where(#customer,#technician,#customer *,#technician *){background:var(--or)}
+.ib:where(#customer,#technician,#customer *,#technician *){width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;position:relative;font-size:16px;transition:transform .5s var(--e),background .4s}
+.ib:hover:where(#customer,#technician,#customer *,#technician *){transform:translateY(-2px) rotate(-8deg);background:var(--lilac)}
+.ib b:where(#customer,#technician,#customer *,#technician *){position:absolute;top:-3px;right:-3px;background:var(--or);color:#fff;font-size:10px;font-weight:400;min-width:17px;height:17px;border-radius:99px;display:grid;place-items:center}
+.b2:where(#customer,#technician,#customer *,#technician *){border:0;border-radius:99px;padding:8px 18px;font:400 13px 'Outfit',system-ui,sans-serif;background:var(--ink);color:#fff;transition:transform .5s var(--e),box-shadow .5s,background .4s;margin:2px 4px 2px 0}
+.b2:hover:where(#customer,#technician,#customer *,#technician *){transform:translateY(-2px);box-shadow:0 10px 22px rgba(20,33,61,.18)}
+.b2.or:where(#customer,#technician,#customer *,#technician *){background:var(--or)}
+.b2.o:where(#customer,#technician,#customer *,#technician *){background:none;color:var(--ink);border:1px solid var(--ink)}
+.b2.r:where(#customer,#technician,#customer *,#technician *){background:#c0392b}
+.tg:where(#customer,#technician,#customer *,#technician *){position:relative;width:46px;height:26px;border-radius:99px;background:#d5d9e3;border:0;flex:none;transition:background .5s var(--e)}
+.tg:where(#customer,#technician,#customer *,#technician *):after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .6s var(--e);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.tg.on:where(#customer,#technician,#customer *,#technician *){background:var(--or)}
+.tg.on:where(#customer,#technician,#customer *,#technician *):after{transform:translateX(20px)}

@@ -1,10 +1,12 @@
-.acc{display:flex;gap:14px;height:400px;text-align:center}
-.st{flex:0 0 84px;position:relative;border-radius:34px;background:var(--card);overflow:hidden;cursor:pointer;transition:flex .9s var(--e),background .6s}
-.st.on{flex:1;background:var(--blue)}.st:not(.on):hover{background:var(--lilac)}
-.st .v{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:19px;line-height:1.5;transition:opacity .4s}
-.st.on .v{opacity:0}
-.st .c{position:absolute;inset:0;padding:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transform:translateY(20px);transition:opacity .6s .3s,transform .9s .25s var(--e);pointer-events:none}
-.st.on .c{opacity:1;transform:none}
-.num{width:64px;height:64px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font-size:26px;font-weight:400;margin-bottom:22px;transform:scale(0);transition:transform .9s .5s var(--e)}
-.st.on .num{transform:scale(1)}
-.c h3{font-size:34px;font-weight:300}.c p{font-size:15px;color:var(--mute);max-width:420px;margin-top:10px}
+.acc:where(#home,#home *){display:flex;gap:14px;height:400px;text-align:center}
+.st:where(#home,#home *){flex:0 0 84px;position:relative;border-radius:34px;background:var(--card);overflow:hidden;cursor:pointer;transition:flex .9s var(--e),background .6s}
+.st.on:where(#home,#home *){flex:1;background:var(--blue)}
+.st:not(.on):hover:where(#home,#home *){background:var(--lilac)}
+.st .v:where(#home,#home *){position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:19px;line-height:1.5;transition:opacity .4s}
+.st.on .v:where(#home,#home *){opacity:0}
+.st .c:where(#home,#home *){position:absolute;inset:0;padding:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transform:translateY(20px);transition:opacity .6s .3s,transform .9s .25s var(--e);pointer-events:none}
+.st.on .c:where(#home,#home *){opacity:1;transform:none}
+.num:where(#home,#home *){width:64px;height:64px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font-size:26px;font-weight:400;margin-bottom:22px;transform:scale(0);transition:transform .9s .5s var(--e)}
+.st.on .num:where(#home,#home *){transform:scale(1)}
+.c h3:where(#home,#home *){font-size:34px;font-weight:300}
+.c p:where(#home,#home *){font-size:15px;color:var(--mute);max-width:420px;margin-top:10px}
