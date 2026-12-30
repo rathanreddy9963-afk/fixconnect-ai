@@ -1,0 +1,18 @@
+node_modules/
+
+# Environment files
+.env
+.env.local
+
+# Database files
+data/*.db
+data/*.db-shm
+data/*.db-wal
+
+# Logs
+*.log
+wget-log
+
+# System files
+.DS_Store
+Thumbs.db
